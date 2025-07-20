@@ -1,4 +1,4 @@
-import { envConfig } from "back/src/env";
+import { envConfig } from "@back/env";
 import { buildApp } from "./app";
 const port = envConfig.PORT;
 async function start() {

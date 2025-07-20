@@ -1,8 +1,9 @@
-import { PREFIX } from "back/src/consts/app";
-import { EModule } from "back/src/enums/module.enum";
-import { createAppContainer } from "back/src/modules/app.module";
+
 import Fastify from "fastify";
 import cors from "@fastify/cors";
+import { PREFIX } from "@back/consts/app";
+import { EModule } from "@back/enums/module.enum";
+import { createAppContainer } from "@back/modules/app.module";
 export async function buildApp() {
   const app = Fastify();
   app.decorateRequest("user", null);
@@ -13,10 +14,10 @@ export async function buildApp() {
   });
   const container = createAppContainer(app);
   const userRoutes = container.get(EModule.USER);
-  const allRouters = [userRoutes];
+  const authRoutes = container.get(EModule.AUTH)
+  const allRouters = [userRoutes, authRoutes];
   for (const router of allRouters) {
     app.register(router.register(), { prefix: PREFIX });
   }
-  userRoutes.register();
   return app;
 }

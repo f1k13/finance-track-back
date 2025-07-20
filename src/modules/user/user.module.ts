@@ -9,6 +9,7 @@ import { DIContainer } from "@back/di";
 export class UserModule {
   static register(container: DIContainer, app: FastifyInstance) {
     const userRepository = new UserRepository();
+    container.register(EModule.USER_REPO, userRepository)
     const userService = new UserService(userRepository);
     const userController = new UserController(userService);
     const userRoutes = new UserRoutes(app, userController);

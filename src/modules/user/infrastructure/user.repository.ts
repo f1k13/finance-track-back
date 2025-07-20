@@ -8,24 +8,10 @@ import { AppRepository } from "@back/modules/infrastructure/app.repository";
 import { interestsSchema } from "@back/db/schemas/interests/interests.schema";
 
 export class UserRepository extends AppRepository {
-  public async getUserByTgId(tgId: string) {
-    const [user] = await this.db
-      .select()
-      .from(userConfigSchema)
-      .where((it) => eq(it.tgId, tgId));
-    return user;
-  }
   public async createUser(dto: TUserDto) {
     const [user] = await this.db
       .insert(userConfigSchema)
-      .values({
-        tgId: String(dto.id),
-        tgUsername: dto.username,
-        firstName: dto.firstName,
-        lastName: dto.lastName,
-        photoUrl: dto.photoUrl,
-        authDate: dto.authDate,
-      })
+      .values(dto)
       .returning();
     return user;
   }
@@ -61,6 +47,14 @@ export class UserRepository extends AppRepository {
       )
       .where(eq(userConfigSchema.id, id));
     return user;
+  }
+  public async getUserByEmail(email:string) {
+    const [user] = await this.db.select().from(userConfigSchema).where((it) => eq(it.email, email));
+    return user
+  }
+  public async getUserByPhoneNumber(phoneNumber:string) {
+    const [user] = await this.db.select().from(userConfigSchema).where((it) => eq(it.phoneNumber, phoneNumber));
+    return user
   }
   public async getAllInterests() {
     return await this.db.select().from(interestsSchema);

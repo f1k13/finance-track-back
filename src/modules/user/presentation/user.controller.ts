@@ -1,4 +1,4 @@
-import { userAuthSchema, userProfileSchema } from "../model/user.model";
+import { userProfileSchema } from "../model/user.model";
 import { UserService } from "../domain/user.service";
 import { parse } from "@telegram-apps/init-data-node";
 import camelcaseKeys from "camelcase-keys";
@@ -11,34 +11,10 @@ export class UserController extends AppController {
     super();
     this.userService = userService;
   }
-
-  public async auth(ctx: ICtx) {
-    try {
-      const data = this.validateZod(userAuthSchema, ctx.req.body);
-      const initData = parse(data.initData);
-      const camelCaseInitData = camelcaseKeys(initData, { deep: true });
-      const user = await this.userService.auth(camelCaseInitData);
-      this.handlerSuccess({
-        module: EModule.USER,
-        method: "userController.auth",
-        text: "Успешная авторизация",
-      });
-      ctx.reply.status(200).send({
-        message: "Успешная авторизация",
-        ...user,
-      });
-    } catch (error) {
-      this.handlerError({
-        module: EModule.USER,
-        method: "userController.auth",
-        error,
-        reply: ctx.reply,
-      });
-    }
-  }
   public async getMe(ctx: ICtx) {
     try {
       const userId = ctx.req.user.userId;
+      console.log(userId, 'user_id')
       const user = await this.userService.getUserById({ userId });
       this.handlerSuccess({
         module: EModule.USER,
@@ -48,7 +24,7 @@ export class UserController extends AppController {
       });
       ctx.reply.status(200).send(user);
     } catch (error) {
-      this.handlerError({
+      await this.handlerError({
         module: EModule.USER,
         method: "userController.getMe",
         error,
@@ -74,7 +50,7 @@ export class UserController extends AppController {
       });
       ctx.reply.status(200).send(user);
     } catch (error) {
-      this.handlerError({
+      await this.handlerError({
         module: EModule.USER,
         method: "userController.profileUpdate",
         error,
@@ -95,7 +71,7 @@ export class UserController extends AppController {
       });
       ctx.reply.status(200).send(data);
     } catch (error) {
-      this.handlerError({
+     await this.handlerError({
         module: EModule.USER,
         method: "userController.getAllInterests",
         error,

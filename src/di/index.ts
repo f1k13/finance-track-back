@@ -1,4 +1,4 @@
-import { IDIRegister } from "back/src/types/DI.type";
+import { IDIRegister } from "@back/types/DI.type";
 
 export class DIContainer {
   private instances = new Map<string, any>();

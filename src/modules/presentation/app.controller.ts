@@ -9,11 +9,14 @@ export class AppController {
   private logsService = new LogsService(this.logsRepository);
 
   protected validateZod<T>(schema: ZodSchema<T>, data: unknown) {
-    try {
-      return schema.parse(data);
-    } catch (error) {
-      throw error;
+    if (!data || typeof data !== 'object') {
+      throw new Error('Body must be an object');
     }
+    const result = schema.safeParse(data);
+    if (!result.success) {
+      throw new Error(result.error.message);
+    }
+    return result.data;
   }
   protected async handlerError({
     module,
@@ -38,8 +41,12 @@ export class AppController {
       console.log(error.message);
       reply.status(400).send({ message: error.message });
     } else {
-      this.logsService.insertLog({ text: method, module });
-      console.log(method);
+      this.logsService.insertLog({
+        text: method, 
+        module,
+        method: method,
+        userId: userId
+      });
       reply.status(400).send({ message: "Неизвестная ошибка" });
     }
   }

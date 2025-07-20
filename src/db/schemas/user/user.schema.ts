@@ -4,15 +4,11 @@ import { interestsSchema } from "../interests/interests.schema";
 
 export const userConfigSchema = pgTable("user_config", {
   id: uuid("id").defaultRandom().primaryKey(),
-  tgId: text("tg_id").unique().notNull(),
-  tgUsername: text("tg_username").unique().notNull(),
-  firstName: text("first_name"),
-  lastName: text("last_name"),
-  photoUrl: text("photo_url"),
-  authDate: text("auth_date"),
-  createdAt: timestamp()
-    .default(sql`CURRENT_TIMESTAMP`)
-    .notNull(),
+  email: text("email").notNull().unique(),
+  phoneNumber: text("phone_number").unique(),
+  password: text("password").notNull(),
+  createdAt: timestamp("createdAt").default(sql`CURRENT_TIMESTAMP`),
+  updatedAt: timestamp("updatedAt").default(sql`CURRENT_TIMESTAMP`),
 });
 
 export const userProfileSchema = pgTable("user_profile", {
