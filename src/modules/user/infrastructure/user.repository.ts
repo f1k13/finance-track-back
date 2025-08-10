@@ -52,11 +52,13 @@ export class UserRepository extends AppRepository {
     const [user] = await this.db.select().from(userConfigSchema).where((it) => eq(it.email, email));
     return user
   }
-  public async getUserByPhoneNumber(phoneNumber:string) {
-    const [user] = await this.db.select().from(userConfigSchema).where((it) => eq(it.phoneNumber, phoneNumber));
-    return user
-  }
   public async getAllInterests() {
     return await this.db.select().from(interestsSchema);
+  }
+  public async updateAuthCode(authCode:string, userId:string) {
+    const [user] = await this.db.update(userConfigSchema).set({
+      authCode
+    }).where(eq(userConfigSchema.id, userId)).returning()
+    return user
   }
 }

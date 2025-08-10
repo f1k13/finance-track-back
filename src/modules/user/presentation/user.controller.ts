@@ -1,6 +1,5 @@
-import { userProfileSchema } from "../model/user.model";
+import { initAuthSchema, userProfileSchema } from "../model/user.model";
 import { UserService } from "../domain/user.service";
-import { parse } from "@telegram-apps/init-data-node";
 import camelcaseKeys from "camelcase-keys";
 import { EModule } from "@back/enums/module.enum";
 import { AppController } from "@back/modules/presentation/app.controller";
@@ -14,7 +13,6 @@ export class UserController extends AppController {
   public async getMe(ctx: ICtx) {
     try {
       const userId = ctx.req.user.userId;
-      console.log(userId, 'user_id')
       const user = await this.userService.getUserById({ userId });
       this.handlerSuccess({
         module: EModule.USER,
@@ -78,6 +76,33 @@ export class UserController extends AppController {
         reply: ctx.reply,
         userId: ctx.req.user.userId,
       });
+    }
+  }
+  public async initAuth(ctx: ICtx) {
+    try {
+      const data = this.validateZod(initAuthSchema, ctx.req.body);
+      
+    } catch (error) {
+       await this.handlerError({
+        module: EModule.USER,
+        method: "userController.initAuth",
+        error,
+        reply: ctx.reply,
+        userId: ''
+      })
+    }
+  }
+  public async auth(ctx: ICtx) {
+    try {
+      
+    } catch (error) {
+      await this.handlerError({
+        module: EModule.USER,
+        method: "userController.auth",
+        error,
+        reply: ctx.reply,
+        userId: ''
+      })
     }
   }
 }

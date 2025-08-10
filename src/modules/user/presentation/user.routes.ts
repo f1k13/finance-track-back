@@ -15,6 +15,8 @@ export class UserRoutes extends AppRoutes {
     const bind = this.bindController(this.userController);
     return async (router: FastifyInstance, _opts: FastifyPluginOptions) => {
       router.get("/user/index", this.use(this.auth), bind("getMe"));
+      router.post("/user/auth", bind('auth')),
+      router.post("/user/init-auth", bind("initAuth")),
       router.post(
         "/user/profile-update",
         this.use(this.auth),

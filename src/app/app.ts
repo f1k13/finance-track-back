@@ -14,8 +14,7 @@ export async function buildApp() {
   });
   const container = createAppContainer(app);
   const userRoutes = container.get(EModule.USER);
-  const authRoutes = container.get(EModule.AUTH)
-  const allRouters = [userRoutes, authRoutes];
+  const allRouters = [userRoutes];
   for (const router of allRouters) {
     app.register(router.register(), { prefix: PREFIX });
   }
