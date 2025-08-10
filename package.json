@@ -17,6 +17,7 @@
   "devDependencies": {
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^24.0.10",
+    "@types/nodemailer": "^6.4.17",
     "drizzle-kit": "^0.31.4",
     "tsx": "^4.20.3",
     "typescript": "^5.8.3"
@@ -31,6 +32,7 @@
     "drizzle-orm": "^0.44.2",
     "fastify": "^5.4.0",
     "jsonwebtoken": "^9.0.2",
+    "nodemailer": "^7.0.5",
     "nodemon": "^3.1.10",
     "pg": "^8.16.3",
     "postgres": "^3.4.7",

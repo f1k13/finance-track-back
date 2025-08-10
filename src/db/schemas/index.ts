@@ -10,6 +10,4 @@ export const schemas = {
   userProfileSchema,
   userConfigSchema,
   logsSchema,
-  interestsSchema,
-  userToInterest,
 };

@@ -1,4 +1,8 @@
-import { initAuthSchema, userProfileSchema } from "../model/user.model";
+import {
+  initAuthSchema,
+  userDtoSchema,
+  userProfileSchema,
+} from "../model/user.model";
 import { UserService } from "../domain/user.service";
 import camelcaseKeys from "camelcase-keys";
 import { EModule } from "@back/enums/module.enum";
@@ -69,7 +73,7 @@ export class UserController extends AppController {
       });
       ctx.reply.status(200).send(data);
     } catch (error) {
-     await this.handlerError({
+      await this.handlerError({
         module: EModule.USER,
         method: "userController.getAllInterests",
         error,
@@ -81,28 +85,42 @@ export class UserController extends AppController {
   public async initAuth(ctx: ICtx) {
     try {
       const data = this.validateZod(initAuthSchema, ctx.req.body);
-      
+      const user = await this.userService.initAuth(data);
+      this.handlerSuccess({
+        module: EModule.USER,
+        method: "userController.initAuth",
+        text: "initAuth success",
+        userId: user.user.id,
+      });
+      ctx.reply.status(200).send(user);
     } catch (error) {
-       await this.handlerError({
+      await this.handlerError({
         module: EModule.USER,
         method: "userController.initAuth",
         error,
         reply: ctx.reply,
-        userId: ''
-      })
+        userId: "",
+      });
     }
   }
   public async auth(ctx: ICtx) {
     try {
-      
+      const data = this.validateZod(userDtoSchema, ctx.req.body);
+      const user = await this.userService.auth(data);
+      this.handlerSuccess({
+        module: EModule.USER,
+        method: "userController.auth",
+        text: "auth success",
+        userId: user.user.id,
+      });
+      ctx.reply.status(200).send(user);
     } catch (error) {
       await this.handlerError({
         module: EModule.USER,
         method: "userController.auth",
         error,
         reply: ctx.reply,
-        userId: ''
-      })
+      });
     }
   }
 }
